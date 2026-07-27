@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="emerald">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accounting Survivor: Mission Concept | Game Edukasi Akuntansi SMK Kelas X AKL</title>
+  <meta name="description" content="Permainan interaktif berbasis Problem Based Learning untuk materi Konsep Dasar Akuntansi SMK Kelas X AKL.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Floating Particle Canvas Background -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Top Header Navigation -->
+  <header>
+    <div class="brand-container">
+      <div class="brand-logo">📊</div>
+      <div class="brand-title">
+        <h1>Accounting Survivor</h1>
+        <span>MISSION CONCEPT • SMK KELAS X AKL</span>
+      </div>
+    </div>
+
+    <div class="nav-controls">
+      <!-- Theme Switcher Selector -->
+      <select id="themeSelector" class="theme-select-dropdown">
+        <option value="emerald">🎨 Tema: 🌊 Ocean Emerald</option>
+        <option value="royal">🎨 Tema: 💜 Royal Purple</option>
+        <option value="sunset">🎨 Tema: ☀️ Sunset Fire</option>
+        <option value="light">🎨 Tema: ❄️ Classroom Light</option>
+      </select>
+
+      <div style="background:rgba(255,190,11,0.15); padding:0.65rem 1.1rem; border-radius:12px; border:1px solid var(--neon-gold); display:flex; align-items:center; gap:0.6rem; box-shadow:var(--glow-gold);">
+        <span style="font-size:1.3rem;">⏱️</span>
+        <span id="masterTimerText" style="font-family:var(--font-heading); font-weight:900; color:var(--neon-gold); font-size:1.1rem;">60:00</span>
+      </div>
+
+      <button id="btnToggleSound" class="btn-icon">🔊 Sound: ON</button>
+      <button id="btnToggleBGM" class="btn-icon">🎵 Musik: OFF</button>
+      <button id="btnFullscreen" class="btn-icon">📺 Fullscreen</button>
+      <button class="btn-icon" onclick="document.getElementById('rulesModal').classList.add('active')">❓ Panduan Game</button>
+    </div>
+  </header>
+
+  <!-- Main Game Wrapper -->
+  <main class="main-wrapper">
+
+    <!-- SCREEN 1: SETUP & TEAMS -->
+    <section id="setupScreen" class="screen-panel active">
+      <div class="setup-hero">
+        <div class="setup-info">
+          <h2>Accounting Survivor:<br>Mission Concept</h2>
+          <p style="color:var(--text-muted); margin-bottom:1.8rem; line-height:1.7; font-size:1.05rem;">
+            Selamat datang Calon Akuntan Profesional! Selesaikan setiap level misi, aktifkan <strong>Combo Multiplier</strong>, dan raih gelar teratas <strong>Accounting Master</strong>!
+          </p>
+          <div style="display:flex; gap:1.2rem;">
+            <button class="btn-icon btn-primary" style="padding:0.8rem 1.8rem; font-size:1rem;" onclick="switchScreen('gameScreen')">🚀 Mulai Muka Permainan</button>
+          </div>
+        </div>
+
+        <div>
+          <img src="banner.jpg" alt="Accounting Survivor Banner" class="setup-banner-img">
+        </div>
+      </div>
+
+      <div style="margin-top:2.2rem;">
+        <h3 style="font-family:var(--font-heading); font-size:1.5rem; margin-bottom:0.6rem; color:var(--neon-cyan);">👥 Registrasi 6 Kelompok (Tahap 1 & 2)</h3>
+        <p style="font-size:0.95rem; color:var(--text-muted);">Tentukan nama tim atau gunakan preset akuntansi teratas di bawah ini:</p>
+
+        <div id="teamSetupGrid" class="team-grid-setup">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: MAIN GAME BOARD -->
+    <section id="gameScreen" class="screen-panel">
+      <!-- Live Leaderboard Ticker -->
+      <div class="game-topbar">
+        <div>
+          <div style="font-size:0.85rem; text-transform:uppercase; color:var(--neon-cyan); font-weight:800; margin-bottom:0.5rem; letter-spacing:1px;">🔥 Papan Skor Real-time & Combo Streak</div>
+          <div id="leaderboardTicker" class="leaderboard-ticker">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; justify-content:center; align-items:flex-end; gap:0.6rem;">
+          <button class="btn-icon" style="background:rgba(56, 239, 125, 0.15); border-color:var(--neon-green); color:var(--neon-green);" onclick="awardTeacherBonus('coop')">🤝 Bonus Kerja Sama (+20)</button>
+          <button class="btn-icon" style="background:rgba(255, 190, 11, 0.15); border-color:var(--neon-gold); color:var(--neon-gold);" onclick="awardTeacherBonus('pres')">🎤 Bonus Presentasi (+20)</button>
+        </div>
+      </div>
+
+      <!-- Game Level Map -->
+      <div class="level-map-container">
+
+        <!-- LEVEL 1 -->
+        <div class="level-row">
+          <div class="level-header">
+            <div class="level-title-badge tag-easy">
+              <span>🟩</span> LEVEL 1 – EASY (10 PTS)
+            </div>
+            <span style="font-size:0.9rem; color:var(--text-muted); font-weight:600;">Materi: Pengertian, Tujuan, & Fungsi Akuntansi</span>
+          </div>
+          <div id="grid-level1" class="question-grid"></div>
+        </div>
+
+        <!-- LEVEL 2 -->
+        <div class="level-row">
+          <div class="level-header">
+            <div class="level-title-badge tag-medium">
+              <span>🟨</span> LEVEL 2 – MEDIUM (20 PTS)
+            </div>
+            <span style="font-size:0.9rem; color:var(--text-muted); font-weight:600;">Materi: Manfaat, Profesi, & Pengguna Informasi</span>
+          </div>
+          <div id="grid-level2" class="question-grid"></div>
+        </div>
+
+        <!-- MYSTERY BOX INTERMISSION -->
+        <div class="level-row" style="background:linear-gradient(90deg, rgba(255, 42, 133, 0.15), rgba(131, 56, 236, 0.15)); border-color:var(--neon-pink);">
+          <div class="level-header">
+            <div class="level-title-badge" style="color:var(--neon-pink); text-shadow:var(--glow-pink);">
+              <span>🎁</span> MYSTERY BOX INTERMISSION
+            </div>
+            <span style="font-size:0.9rem; color:var(--text-muted); font-weight:600;">Klik kotak pilihan untuk kejutan poin / denda!</span>
+          </div>
+          <div id="mysteryBoxesWrapper" class="mystery-boxes-wrapper"></div>
+        </div>
+
+        <!-- LEVEL 3 -->
+        <div class="level-row">
+          <div class="level-header">
+            <div class="level-title-badge tag-hard">
+              <span>🟥</span> LEVEL 3 – HARD (30 PTS)
+            </div>
+            <span style="font-size:0.9rem; color:var(--text-muted); font-weight:600;">Materi: Konsep Dasar & Bidang Akuntansi</span>
+          </div>
+          <div id="grid-level3" class="question-grid"></div>
+        </div>
+
+        <!-- FINAL BOSS BUTTON -->
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:1.8rem; background:linear-gradient(135deg, rgba(255, 42, 133, 0.2), rgba(4, 19, 26, 0.9)); border:2px solid var(--neon-pink); border-radius:20px; box-shadow:var(--glow-pink);">
+          <div>
+            <h3 style="font-family:var(--font-heading); color:var(--neon-pink); font-size:1.6rem; font-weight:900;">👑 FINAL BOSS: CASUS SUPREME (50 PTS)</h3>
+            <p style="font-size:0.95rem; color:var(--text-muted); margin-top:4px;">Studi kasus komprehensif evaluasi laporan keuangan UMKM & keputusan investasi investor.</p>
+          </div>
+          <button class="btn-icon btn-primary" style="background:linear-gradient(135deg, var(--neon-pink), var(--neon-purple)); color:#fff; box-shadow:var(--glow-pink); padding:0.8rem 1.5rem;" onclick="openFinalBoss()">⚔️ Hadapi Final Boss</button>
+        </div>
+
+      </div>
+
+      <div style="margin-top:2.2rem; display:flex; justify-content:flex-end;">
+        <button class="btn-icon btn-primary" style="padding:0.8rem 1.8rem;" onclick="finishGame()">🏆 Selesaikan Game & Lihat Pemenang</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: PODIUM & WINNERS -->
+    <section id="podiumScreen" class="screen-panel">
+      <div style="text-align:center; margin-bottom:2rem;">
+        <h2 style="font-family:var(--font-heading); font-size:3.2rem; font-weight:900; background:linear-gradient(90deg, var(--neon-gold), var(--text-primary), var(--neon-cyan)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+          👑 PANGGUNG PEMENANG 👑
+        </h2>
+        <p style="color:var(--text-muted); font-size:1.1rem; margin-top:6px;">Selamat kepada seluruh tim calon akuntan profesional yang telah menyelesaikan misi!</p>
+      </div>
+
+      <div class="podium-grid">
+        <!-- RANK 2 -->
+        <div class="podium-step rank-2">
+          <div class="trophy-icon">🥈</div>
+          <div style="font-weight:900; font-size:1.4rem;" id="rank2Name">Tim Kredit</div>
+          <div style="font-size:0.9rem; color:var(--neon-cyan); font-weight:800;">Juara 2: Junior Accountant</div>
+          <div class="score-num" id="rank2Score">0 PTS</div>
+        </div>
+
+        <!-- RANK 1 -->
+        <div class="podium-step rank-1">
+          <div class="trophy-icon">🏆</div>
+          <div style="font-weight:900; font-size:1.8rem; color:var(--neon-gold);" id="rank1Name">Tim Debit</div>
+          <div style="font-size:1.05rem; color:var(--neon-gold); font-weight:900;">JUARA 1: ACCOUNTING MASTER</div>
+          <div class="score-num" style="font-size:2.2rem; color:var(--neon-gold);" id="rank1Score">0 PTS</div>
+        </div>
+
+        <!-- RANK 3 -->
+        <div class="podium-step rank-3">
+          <div class="trophy-icon">🥉</div>
+          <div style="font-weight:900; font-size:1.4rem;" id="rank3Name">Tim Neraca</div>
+          <div style="font-size:0.9rem; color:var(--neon-purple); font-weight:800;">Juara 3: Future Auditor</div>
+          <div class="score-num" id="rank3Score">0 PTS</div>
+        </div>
+      </div>
+
+      <div style="margin-top:3rem; text-align:center; display:flex; justify-content:center; gap:1.2rem;">
+        <button class="btn-icon btn-primary" style="padding:0.8rem 1.8rem;" onclick="location.reload()">🔄 Permainan Baru</button>
+        <button class="btn-icon" onclick="switchScreen('gameScreen')">📊 Kembali ke Papan Skor</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- QUESTION MODAL -->
+  <div id="questionModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="q-modal-header">
+        <div>
+          <h3 id="qModalTitle" style="font-family:var(--font-heading); color:var(--neon-cyan); font-size:1.4rem;">[A1] Pengertian Akuntansi</h3>
+          <div id="qModalTurnTag" style="font-size:0.95rem; color:var(--neon-gold); font-weight:800; margin-top:4px;">Giliran: Tim Debit</div>
+        </div>
+
+        <div id="timerGauge" class="timer-attack-gauge">
+          <span id="timerVal" class="timer-val">20</span>
+        </div>
+      </div>
+
+      <div id="qModalText" style="font-size:1.2rem; font-weight:700; line-height:1.6;">
+        Pertanyaan akan muncul di sini...
+      </div>
+
+      <div id="qModalOptions" class="q-options-container">
+        <!-- Option buttons -->
+      </div>
+
+      <div id="qModalExplanation" style="background:rgba(56, 239, 125, 0.12); border:1.5px solid var(--neon-green); padding:1.2rem; border-radius:16px; font-size:0.95rem; display:none; color:var(--text-primary);">
+        <!-- Pembahasan -->
+      </div>
+
+      <div id="strategyCardsBar" class="strategy-cards-bar">
+        <!-- Strategy Cards -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SPIN WHEEL MODAL -->
+  <div id="spinWheelModal" class="modal-overlay">
+    <div class="modal-box" style="align-items:center; max-width:580px;">
+      <h3 style="font-family:var(--font-heading); font-size:1.8rem; color:var(--neon-gold); text-shadow:var(--glow-gold);">🎡 RODA KEBERUNTUNGAN (SPIN WHEEL)</h3>
+      <p style="font-size:0.95rem; color:var(--text-muted); text-align:center;">Putar roda keberuntungan untuk poin tambahan atau pengali skor!</p>
+
+      <div class="wheel-pointer"></div>
+      <canvas id="wheelCanvas" width="380" height="380"></canvas>
+
+      <div style="display:flex; gap:1.2rem; width:100%;">
+        <button class="btn-icon btn-primary" style="flex:1; justify-content:center; padding:0.85rem;" onclick="spinWheel()">🔥 PUTAR RODA!</button>
+        <button class="btn-icon" onclick="closeModal('spinWheelModal'); nextTurn();">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL BOSS MODAL -->
+  <div id="finalBossModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:880px;">
+      <h3 id="bossTitle" style="font-family:var(--font-heading); color:var(--neon-pink); font-size:1.8rem; text-shadow:var(--glow-pink);">FINAL BOSS</h3>
+
+      <div class="boss-card">
+        <h4 style="font-size:1.15rem; color:var(--neon-gold); margin-bottom:0.6rem;">Studi Kasus:</h4>
+        <p id="bossScenario" style="line-height:1.7; white-space:pre-line; margin-bottom:1rem; font-size:1.02rem;"></p>
+        <hr style="border-color:rgba(255,255,255,0.12); margin:1.2rem 0;">
+        <h4 style="font-size:1.15rem; color:var(--text-primary); margin-bottom:0.6rem;">Pertanyaan Tantangan:</h4>
+        <p id="bossQuestion" style="line-height:1.7; font-weight:700; white-space:pre-line; font-size:1.05rem;"></p>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); padding:1.2rem; border-radius:16px;">
+        <h5 style="color:var(--neon-cyan); margin-bottom:0.6rem; font-size:1.05rem;">🔑 Rubrik Penilaian Guru / Moderator:</h5>
+        <ul id="bossRubric" style="font-size:0.92rem; color:var(--text-muted); padding-left:1.4rem; line-height:1.7;">
+          <!-- Rubric -->
+        </ul>
+      </div>
+
+      <div style="display:flex; gap:0.8rem; justify-content:flex-end;">
+        <button class="btn-icon" style="background:rgba(56, 239, 125, 0.2); border-color:var(--neon-green); color:var(--neon-green);" onclick="awardBossPoints(50)">🌟 Jawaban Sempurna (+50 PTS)</button>
+        <button class="btn-icon" style="background:rgba(255, 190, 11, 0.2); border-color:var(--neon-gold); color:var(--neon-gold);" onclick="awardBossPoints(30)">👍 Jawaban Sebagian (+30 PTS)</button>
+        <button class="btn-icon" onclick="closeModal('finalBossModal')">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANDUAN & RULES MODAL -->
+  <div id="rulesModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:720px;">
+      <h3 style="font-family:var(--font-heading); color:var(--neon-cyan); font-size:1.6rem;">📋 Panduan Permainan (PRD Alignment)</h3>
+      <div style="font-size:0.95rem; line-height:1.7; color:var(--text-muted); max-height:420px; overflow-y:auto;">
+        <p><strong>Mata Pelajaran:</strong> Dasar-Dasar Akuntansi dan Keuangan Lembaga (Kelas X SMK)</p>
+        <p><strong>Topik:</strong> Konsep Dasar Akuntansi</p>
+        <br>
+        <p><strong>Pilihan Tema Warna (Theme Switcher):</strong></p>
+        <ul>
+          <li>🌊 <strong>Ocean Emerald:</strong> Tema segar perpaduan Cyan, Mint Green, & Gold (Default).</li>
+          <li>💜 <strong>Royal Purple:</strong> Tema mewah Ungu Imperial & Warm Amber.</li>
+          <li>☀️ <strong>Sunset Fire:</strong> Tema hangat Oranye, Crimson Coral, & Emas.</li>
+          <li>❄️ <strong>Classroom Light:</strong> Mode terang bersih berkontras tinggi untuk proyektor kelas yang terang.</li>
+        </ul>
+      </div>
+      <button class="btn-icon btn-primary" onclick="closeModal('rulesModal')">Saya Mengerti</button>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
